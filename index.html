@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CaseCove | Phone Cases That Pop</title>
+  <meta name="description" content="CaseCove sells colorful, drop-proof phone cases with custom designs and free shipping. Also the WDD 130 portal page.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/style.css">
+</head>
+
+<body>
+  <header>
+    <img src="images/logo.png" alt="CaseCove phone case logo">
+    <p class="site-name">CaseCove</p>
+  </header>
+
+  <nav aria-label="Main">
+    <a href="index.html" aria-current="page">Home</a>
+    <a href="wwr/index.html">WWR</a>
+    <a href="ice.html">ICE</a>
+    <a href="about.html">About Me</a>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div>
+        <h1>Welcome to CaseCove</h1>
+        <p>Bright, drop-proof phone cases with designs that pop. This shop is also my WDD 130 portal, so use the menu above to find all of my class work.</p>
+        <a class="button" href="#featured">Shop Now</a>
+      </div>
+      <img src="images/hero.jpg" alt="Flat-lay of colorful phone cases" width="1200" height="500">
+    </section>
+
+    <section id="featured">
+      <h2>Featured Cases</h2>
+      <div class="cards">
+        <article class="card">
+          <img src="images/clear-case.jpg" alt="Clear phone case" width="600" height="450">
+          <h3>Clear Case</h3>
+          <p>Slim and light. Shows off your phone's color while keeping scratches away.</p>
+        </article>
+        <article class="card">
+          <img src="images/magsafe-case.jpg" alt="MagSafe magnetic phone case" width="600" height="450">
+          <h3>MagSafe Case</h3>
+          <p>Snaps onto wireless chargers and magnetic mounts with no fuss.</p>
+        </article>
+        <article class="card">
+          <img src="images/rugged-case.jpg" alt="Rugged drop-proof phone case" width="600" height="450">
+          <h3>Rugged Case</h3>
+          <p>Heavy-duty, drop-proof protection for your busiest days.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="why">
+      <h2>Why CaseCove</h2>
+      <ul>
+        <li>Drop-proof protection</li>
+        <li>Custom designs</li>
+        <li>Free shipping</li>
+      </ul>
+    </section>
+
+    <section id="prices">
+      <h2>Price Guide</h2>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Style</th>
+            <th scope="col">Protection</th>
+            <th scope="col">Price</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Clear case</td>
+            <td>Light; shows the phone color</td>
+            <td>$14.99</td>
+          </tr>
+          <tr>
+            <td>Silicone case</td>
+            <td>Soft grip, good everyday protection</td>
+            <td>$17.99</td>
+          </tr>
+          <tr>
+            <td>MagSafe / magnetic case</td>
+            <td>Works with wireless chargers and mounts</td>
+            <td>$24.99</td>
+          </tr>
+          <tr>
+            <td>Rugged / drop-proof case</td>
+            <td>Heavy-duty; best protection</td>
+            <td>$29.99</td>
+          </tr>
+          <tr>
+            <td>Wallet / folio case</td>
+            <td>Holds cards; covers the screen</td>
+            <td>$27.99</td>
+          </tr>
+          <tr>
+            <td>Custom printed case</td>
+            <td>Your own photo or design</td>
+            <td>$32.99</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="contact">
+      <h2>Contact Us</h2>
+      <form action="#" method="post">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="5" required></textarea>
+
+        <button type="submit">Send Message</button>
+      </form>
+      <p>Questions about a custom design or an order? Send us a message and we will reply within one business day. Support hours: Monday to Friday, 9am to 5pm.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Ezra Simbulan | WDD 130</p>
+
+    <nav aria-label="Footer">
+      <h4>Quick Links</h4>
+      <a href="index.html">Home</a>
+      <a href="wwr/index.html">WWR</a>
+      <a href="ice.html">ICE</a>
+      <a href="about.html">About Me</a>
+    </nav>
+
+    <div>
+      <h5>Free Shipping</h5>
+      <h6>On every order</h6>
+    </div>
+  </footer>
+</body>
+</html>

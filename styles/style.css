@@ -1,0 +1,405 @@
+/* ==========================================================
+   CaseCove portal page  |  WDD 130  |  Progress Check 300
+   ========================================================== */
+
+/* ---------- Colors and fonts (from my design document) ---------- */
+:root {
+  --navy: #1F2547;
+  --coral: #FF6F61;
+  --yellow: #FFC857;
+  --mint: #5ED1B1;
+  --cream: #FFF8F0;
+  --charcoal: #2D2D34;
+
+  --heading-font: Poppins, Arial, Helvetica, sans-serif;
+  --body-font: Inter, Arial, Helvetica, sans-serif;
+}
+
+/* ---------- Basics ---------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--body-font);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--charcoal);
+  background-color: var(--cream);
+
+  /* The whole page is a grid: header, nav, main, and footer stacked in one column */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "header"
+    "nav"
+    "main"
+    "footer";
+  grid-template-rows: auto auto 1fr auto;
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--heading-font);
+  color: var(--navy);
+  line-height: 1.2;
+}
+
+h1 { font-size: 2.5rem; margin: 0 0 1rem; }
+h2 { font-size: 1.75rem; margin: 0 0 1rem; display: inline-block; border-bottom: 4px solid var(--yellow); }
+h3 { font-size: 1.25rem; margin: 1rem 0 0.5rem; }
+
+a {
+  color: var(--navy);
+  text-decoration-color: var(--coral);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--coral);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ---------- Header: logo on the left, site name on the right ---------- */
+header {
+  grid-area: header;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  /* side padding grows on wide screens so the logo lines up with the content below */
+  padding: 1rem max(1.5rem, calc((100% - 1100px) / 2 + 1.5rem));
+  background-color: var(--cream);
+}
+
+header img {
+  display: block;
+  width: min(300px, 60%);
+}
+
+.site-name {
+  margin: 0;
+  font-family: var(--heading-font);
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+/* ---------- Nav (only the top one, not the footer nav) ---------- */
+body > nav {
+  grid-area: nav;
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--navy);
+}
+
+body > nav a {
+  padding: 0.9rem 1.4rem;
+  color: #ffffff;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+body > nav a:hover,
+body > nav a[aria-current="page"] {
+  background-color: var(--yellow);
+  color: var(--navy);
+}
+
+/* ---------- Main: a two-column grid ---------- */
+main {
+  grid-area: main;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.5rem;
+
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+}
+
+/* These sections stretch across both columns.
+   #why and #prices sit side by side in the two columns. */
+.hero,
+#featured,
+#contact {
+  grid-column: 1 / -1;
+}
+
+/* ---------- Hero ---------- */
+/* The dots and the soft gradient are decoration, so they use background properties. */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 2rem;
+  align-items: center;
+  padding: 2rem;
+  border-radius: 20px;
+
+  background-image: url("../images/dots.png"), linear-gradient(135deg, #FFE9E3, #FFF2D6);
+  background-repeat: repeat, no-repeat;
+  background-size: auto, cover;
+  background-position: top left, center;
+}
+
+.hero img {
+  display: block;
+  width: 100%;
+  border-radius: 16px;
+  box-shadow: 0 6px 18px rgba(31, 37, 71, 0.18);
+}
+
+.button {
+  display: inline-block;
+  padding: 0.7rem 1.6rem;
+  border-radius: 999px;
+  background-color: var(--coral);
+  color: var(--navy);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.button:hover {
+  background-color: var(--yellow);
+  color: var(--navy);
+}
+
+/* ---------- Featured cards: a 3-column grid ---------- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  padding-bottom: 1rem;
+  overflow: hidden;
+  border-radius: 16px;
+  background-color: #ffffff;
+  box-shadow: 0 4px 14px rgba(31, 37, 71, 0.12);
+}
+
+.card img {
+  display: block;
+  width: 100%;
+}
+
+.card h3,
+.card p {
+  margin-left: 1rem;
+  margin-right: 1rem;
+}
+
+/* ---------- List ---------- */
+ul {
+  padding-left: 1.5rem;
+}
+
+/* the "Why CaseCove" section becomes a small white card that doesn't stretch */
+#why {
+  align-self: start;
+  padding: 1.25rem 1.5rem;
+  border-radius: 16px;
+  background-color: #ffffff;
+  box-shadow: 0 4px 14px rgba(31, 37, 71, 0.12);
+}
+
+main li {
+  margin-bottom: 0.4rem;
+}
+
+main li::marker {
+  color: var(--coral);
+}
+
+/* ---------- Table ---------- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow: hidden;
+  border-radius: 12px;
+  background-color: #ffffff;
+}
+
+th,
+td {
+  padding: 0.7rem 1rem;
+  text-align: left;
+}
+
+thead th {
+  background-color: var(--navy);
+  color: #ffffff;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #FFF1CF;
+}
+
+/* put the prices on the right side */
+th:last-child,
+td:last-child {
+  text-align: right;
+}
+
+/* ---------- Contact: heading on top, form and message side by side ---------- */
+#contact {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 2rem;
+  align-items: start;
+}
+
+#contact h2 {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 500;
+}
+
+input,
+textarea {
+  display: block;
+  width: 100%;
+  margin-bottom: 1rem;
+  padding: 0.6rem 0.8rem;
+  border: 2px solid var(--navy);
+  border-radius: 8px;
+  background-color: #ffffff;
+  font-family: var(--body-font);
+  font-size: 1rem;
+}
+
+textarea {
+  resize: vertical;
+}
+
+input:focus,
+textarea:focus,
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--coral);
+  outline-offset: 2px;
+}
+
+button {
+  padding: 0.7rem 1.6rem;
+  border: none;
+  border-radius: 999px;
+  background-color: var(--coral);
+  color: var(--navy);
+  font-family: var(--body-font);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: var(--yellow);
+}
+
+#contact > p {
+  margin: 0;
+  padding: 1rem 1.2rem;
+  border-left: 6px solid var(--mint);
+  border-radius: 8px;
+  background-color: #DFF7F0;
+}
+
+/* ---------- Footer ---------- */
+footer {
+  grid-area: footer;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 2rem;
+  padding: 2rem max(1.5rem, calc((100% - 1100px) / 2 + 1.5rem)) 1rem;
+  background-color: var(--navy);
+  color: var(--cream);
+}
+
+/* the copyright line moves to the bottom and spans the whole footer */
+footer > p {
+  order: 3;
+  grid-column: 1 / -1;
+  margin: 0;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 248, 240, 0.25);
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+footer nav {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+}
+
+footer a {
+  color: var(--yellow);
+}
+
+footer a:hover {
+  color: #ffffff;
+}
+
+footer h4,
+footer h5,
+footer h6 {
+  margin: 0 0 0.4rem;
+}
+
+footer h4 { color: var(--mint); font-size: 1.1rem; }
+footer h5 { color: var(--yellow); font-size: 1.4rem; }
+footer h6 { color: var(--cream); font-size: 1rem; font-weight: 400; }
+
+/* ---------- Phones and small screens: everything becomes one column ---------- */
+@media (max-width: 800px) {
+  h1 { font-size: 2rem; }
+
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+
+  body > nav {
+    flex-direction: column;
+    gap: 0;
+    text-align: center;
+  }
+
+  main {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 1rem;
+  }
+
+  .hero,
+  .cards,
+  #contact,
+  footer {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero {
+    padding: 1.25rem;
+  }
+
+  th,
+  td {
+    padding: 0.5rem 0.6rem;
+    font-size: 0.9rem;
+  }
+}
